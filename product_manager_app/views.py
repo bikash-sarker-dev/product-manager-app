@@ -1,7 +1,39 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse, JsonResponse
+from django.contrib import messages
+from django.contrib.auth.models import User
 
 # Create your views here.
+
+def user_register(request):
+    if request.method == "POST":
+        username = request.POST.get('username')
+        email = request.POST.get('email')
+        password1 = request.POST.get('password1')
+        password2 = request.POST.get('password2')
+
+        if password1 != password2:
+            messages.error(request, "password do not match")
+
+        elif User.objects.filter(username=username).exists():
+            messages.error(request, "The user name allreay exists")
+
+        elif User.objects.filter(email=email).exists():
+                messages.error(request, "The email allreay exists")
+        else:
+            User.objects.create_user(
+                username=username,
+                email=email,
+                password=password1,
+                
+            )
+            messages.success(request, "Account create successfull !")
+            return redirect('login')
+
+
+
+    return render(request, 'register.html')
+
 
 def user_login(request):
     return render(request, 'login.html')
@@ -11,8 +43,7 @@ def user_logout(request):
     return redirect('login')
 
 
-def user_register(request):
-    return render(request, 'register.html')
+
 
 
 def password_reset_request(request):

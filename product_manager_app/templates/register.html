@@ -13,13 +13,25 @@
             </div>
             <div class="card-body px-5">
                 
+                {% if messages %}
+                    {% for msg in messages %}
+                        {% if msg.tags == "error" %}
+                            <div class="alert alert-danger rounded-3">{{msg}}</div>
+                        {% else %}
+                            <div class="alert alert-success rounded-3">{{msg}}</div>
+                        {% endif %}
+                        
+                    {% endfor %}
                     
-                        <div class="alert alert-danger rounded-3"></div>
+                
+                {% endif %}
+                    
+                
                     
                 
 
                 <form method="POST" class="d-grid gap-3">
-                    
+                    {% csrf_token %}
                     <div>
                         <label class="form-label fw-medium">Username</label>
                         <input type="text" name="username" class="form-control rounded-3" required>
