@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse, JsonResponse
 
 # Create your views here.
@@ -8,7 +8,7 @@ def user_login(request):
 
 
 def user_logout(request):
-    pass
+    return redirect('login')
 
 
 def user_register(request):
@@ -47,7 +47,7 @@ def expense_update(request):
     return render(request, 'expense_form.html')
 
 def expense_delete(request):
-    # return render(request, 'expense_form.html')
-    pass
+    return render(request, 'expense_confirm_delete.html')
+    
 
 
