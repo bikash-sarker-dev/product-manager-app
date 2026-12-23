@@ -27,9 +27,9 @@
                 {% endif %}
                     
                 
-                {% csrf_token %}
+               
                 <form method="POST" class="d-grid gap-3">
-                    
+                     {% csrf_token %}
                     <div>
                         <label class="form-label fw-medium">Username</label>
                         <input type="text" name="username" class="form-control rounded-3" required>
