@@ -3,6 +3,7 @@ from django.http import HttpResponse, JsonResponse
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 # Create your views here.
 
 def user_register(request):
@@ -52,8 +53,7 @@ def user_login(request):
     return render(request, 'login.html')
 
 
-def user_logout(request):
-    return redirect('login')
+
 
 
 
@@ -74,22 +74,26 @@ def password_reset_done(request):
 def password_reset_complate(request):
     return render(request, 'password_reset_complate.html')
 
+@login_required(login_url="/login/")
+def user_logout(request):
+    return redirect('login')
+@login_required(login_url="/login/")
 def home(request):
     return render(request, 'home.html')
 
 
-
+@login_required(login_url="/login/")
 def expense_list(request):
     return render(request, 'expense_list.html')
 
-
+@login_required(login_url="/login/")
 def expense_create(request):
     return render(request, 'expense_form.html')
 
-
+@login_required(login_url="/login/")
 def expense_update(request):
     return render(request, 'expense_form.html')
-
+@login_required(login_url="/login/")
 def expense_delete(request):
     return render(request, 'expense_confirm_delete.html')
     
