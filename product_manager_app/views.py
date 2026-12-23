@@ -76,7 +76,10 @@ def password_reset_complate(request):
 
 @login_required(login_url="/login/")
 def user_logout(request):
+    logout(request)
     return redirect('login')
+
+
 @login_required(login_url="/login/")
 def home(request):
     return render(request, 'home.html')
