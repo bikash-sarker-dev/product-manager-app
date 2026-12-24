@@ -128,3 +128,21 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "mail.teamrabbil.com",
+            "port": 25,
+            "username": "info@teamrabbil.com",
+            "password": "~sR4[bhaC[Qs",
+            "use_tls": True,
+            "use_ssl": False,
+            "timeout": 30,
+        },
+    }
+}
+
+DEFAULT_FROM_EMAIL = "info@teamrabbil.com"
