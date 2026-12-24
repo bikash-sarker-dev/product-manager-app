@@ -90,7 +90,33 @@ def password_reset_request(request):
     return render(request, 'password_reset.html')
 
 
-def password_reset_confirm(request):
+def password_reset_confirm(request, uidb64,  token):
+
+    try:
+        uid = urlsafe_base64_decode(uidb64).decode()
+        user = User.objects.get(pk=uid)
+    except (User.DoesNotExist, ValueError, TypeError):
+        messages.error(request, "Invalid reset link")
+        return redirect("password-reset")
+
+    if not default_token_generator.check_token(user, token):
+        messages.error(request, "Invalid reset link")
+        return redirect("password-reset")
+
+
+    if request.method == "POST":
+        new_password = request.POST.get("password1")
+        confirm_password = request.POST.get("password2")
+
+        if new_password != confirm_password:
+            messages.error(request,"Password do not match ")
+        else:
+            user.set_password(new_password)
+            user.save()
+            messages.error(request,"Password reset successfull ")
+            return redirect("password_reset_complate")
+
+
     return render(request, 'password_reset_confirm.html')
 
 
