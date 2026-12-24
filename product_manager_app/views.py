@@ -78,13 +78,13 @@ def password_reset_request(request):
             token = default_token_generator.make_token(user)
             uid= urlsafe_base64_encode(force_bytes(user.pk)) 
             domain = get_current_site(request).domain
-            reset_link = f"http://{domain}/password_reset_confirm/{uid}/{token}"
+            reset_link = f"http://{domain}/password-reset-confirm/{uid}/{token}"
 
             # send mail 
             subject = "password reset request"
             message = render_to_string("password_reset_email.html",{"reset_link":reset_link})
             send_mail(subject,message, "info@teamrabbil.com", [email])
-            return redirect(request, "password_reset_done")
+            return redirect("password_reset_done")
         else:
             message.error(request, "password not found !")
     return render(request, 'password_reset.html')
