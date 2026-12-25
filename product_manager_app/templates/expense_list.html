@@ -8,9 +8,20 @@
     <div class="card border-0  rounded-4 p-4">
         <h4 class="fw-bold text-dark mb-4">Expense List</h4>
         
-        
+                {% if messages %}
+                    {% for msg in messages %}
+                        {% if msg.tags == "error" %}
+                            <div class="alert alert-danger rounded-3">{{msg}}</div>
+                        {% else %}
+                            <div class="alert alert-success rounded-3">{{msg}}</div>
+                        {% endif %}
+                        
+                    {% endfor %}
+                    
+                
+                {% endif %}
             
-                <div class="alert alert-success rounded-3 "></div>
+               
             
         
 
@@ -27,21 +38,26 @@
                 </thead>
                 <tbody>
                     
-                        <tr class="border-bottom animated slideInUp">
-                            <td></td>
-                            <td></td>
-                            <td>$</td>
-                            <td></td>
-                            <td class="text-center">
-                                <a href="" class="btn btn-sm btn-primary rounded-3 ">Edit</a>
-                                <a href="" class="btn btn-sm btn-danger rounded-3 ">Delete</a>
-                            </td>
-                        </tr>
+                    {% if result %}
+
+                        {% for item in result %}
+                            <tr class="border-bottom animated slideInUp">
+                                <td>{{item.date}}</td>
+                                <td>{{item.category_id}}</td>
+                                <td>{{item.amount}}$</td>
+                                <td>{{item.description}}</td>
+                                <td class="text-center">
+                                    <a href="" class="btn btn-sm btn-primary rounded-3 ">Edit</a>
+                                    <a href="" class="btn btn-sm btn-danger rounded-3 ">Delete</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
                     
                         <tr>
                             <td colspan="5" class="text-center text-muted">No expenses found.</td>
                         </tr>
-                    
+                    {% endif %}
                 </tbody>
             </table>
         </div>

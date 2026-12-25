@@ -147,7 +147,10 @@ def home(request):
 
 @login_required(login_url="/login/")
 def expense_list(request):
-    return render(request, 'expense_list.html')
+
+    result = Expense.objects.filter(user=request.user).values().order_by('-date')
+    # return HttpResponse(list(result))
+    return render(request, 'expense_list.html', {"result":result})
 
 @login_required(login_url="/login/")
 def expense_create(request):
