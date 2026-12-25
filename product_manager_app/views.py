@@ -138,9 +138,9 @@ def user_logout(request):
 
 @login_required(login_url="/login/")
 def home(request):
-    result =Expense.objects.filter(user = request.user).values('category__name').annotate(total=Sum('amount'))
+    result = Expense.objects.filter(user = request.user).values('category__name').annotate(total=Sum('amount'))
 
-
+    
     # return HttpResponse(list(result))
     return render(request, 'home.html',{'result':result})
 
