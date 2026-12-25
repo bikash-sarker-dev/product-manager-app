@@ -14,10 +14,22 @@
                     Add Expense
                 {% endif %}
             </h2>
+                {% if messages %}
+                    {% for msg in messages %}
+                        {% if msg.tags == "error" %}
+                            <div class="alert alert-danger rounded-3">{{msg}}</div>
+                        {% else %}
+                            <div class="alert alert-success rounded-3">{{msg}}</div>
+                        {% endif %}
+                        
+                    {% endfor %}
+                    
+                
+                {% endif %}
 
             <form method="POST" class="d-grid gap-3">
                 
-                
+                {% csrf_token %}
                 <div>
                     <label class="form-label fw-medium">Category</label>
                     <select name="category" class="form-select rounded-3">

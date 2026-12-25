@@ -154,12 +154,28 @@ def expense_list(request):
 
 @login_required(login_url="/login/")
 def expense_create(request):
+    if request.method == "POST":
+        category_id = request.POST.get('category')
+        amount = request.POST.get('amount')
+        description = request.POST.get('description')
+        Expense.objects.create(user=request.user, category_id=category_id,amount=amount,description=description)
+        messages.success(request, "The create expense successfull !")
+        return redirect('expense_list')
+    
     categories = Categorys.objects.all()
     return render(request, 'expense_form.html', {'categories': categories})
 
 
 @login_required(login_url="/login/")
 def expense_update(request, expense_id):
+    if request.method == "POST":
+        category_id = request.POST.get('category')
+        amount = request.POST.get('amount')
+        description = request.POST.get('description')
+        Expense.objects.create(user=request.user, category_id=category_id,amount=amount,description=description)
+        messages.success(request, "The create expense successfull !")
+        return redirect('expense_list')
+
     categories = Categorys.objects.all()
     expense = Expense.objects.get(user=request.user, id=expense_id)
     return render(request, 'expense_form.html', {'categories': categories,'expense':expense})
