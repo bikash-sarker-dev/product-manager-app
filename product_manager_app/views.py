@@ -164,9 +164,10 @@ def expense_update(request, expense_id):
 @login_required(login_url="/login/")
 def expense_delete(request, expense_id):
     if request.method == "POST":
-        Expense.objects.filter(user=request.user, id=expense_id)
-        messages.success(request, 'the expense delete successfull !')
-        
+        Expense.objects.filter(user=request.user, id=expense_id).delete()
+        messages.success(request, 'The expense delete successfull !')
+        return redirect('expense_list')
+
     result = Expense.objects.get(user = request.user, id = expense_id)
     return render(request, 'expense_confrm_delete.html', {'result':result})
     
