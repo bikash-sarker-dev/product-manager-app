@@ -12,6 +12,9 @@ from django.contrib.sites.shortcuts import get_current_site
 from django.template.loader import render_to_string
 from django.core.mail import send_mail
 
+from .models import Expense, Categorys
+from django.db.models import Sum
+
 
 
 # Create your views here.
@@ -135,7 +138,11 @@ def user_logout(request):
 
 @login_required(login_url="/login/")
 def home(request):
-    return render(request, 'home.html')
+    result =Expense.objects.filter(user = request.user).values('category__name').annotate(total=Sum('amount'))
+
+
+    # return HttpResponse(list(result))
+    return render(request, 'home.html',{'result':result})
 
 
 @login_required(login_url="/login/")
