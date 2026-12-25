@@ -47,8 +47,8 @@
                                 <td>{{item.amount}}$</td>
                                 <td>{{item.description}}</td>
                                 <td class="text-center">
-                                    <a href="" class="btn btn-sm btn-primary rounded-3 ">Edit</a>
-                                    <a href="" class="btn btn-sm btn-danger rounded-3 ">Delete</a>
+                                    <a href="{% url 'expense_update' item.id %}" class="btn btn-sm btn-primary rounded-3 ">Edit</a>
+                                    <a href="{% url 'expense_delete' item.id %}"" class="btn btn-sm btn-danger rounded-3 ">Delete</a>
                                 </td>
                             </tr>
                         {% endfor %}

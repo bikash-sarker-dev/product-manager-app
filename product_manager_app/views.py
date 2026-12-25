@@ -157,11 +157,13 @@ def expense_create(request):
     return render(request, 'expense_form.html')
 
 @login_required(login_url="/login/")
-def expense_update(request):
+def expense_update(request, expense_id):
     return render(request, 'expense_form.html')
+
+
 @login_required(login_url="/login/")
-def expense_delete(request):
-    return render(request, 'expense_confirm_delete.html')
+def expense_delete(request, expense_id):
+    return render(request, 'expense_confrm_delete.html')
     
 
 
