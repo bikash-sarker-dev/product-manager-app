@@ -154,11 +154,15 @@ def expense_list(request):
 
 @login_required(login_url="/login/")
 def expense_create(request):
-    return render(request, 'expense_form.html')
+    categories = Categorys.objects.all()
+    return render(request, 'expense_form.html', {'categories': categories})
+
 
 @login_required(login_url="/login/")
 def expense_update(request, expense_id):
-    return render(request, 'expense_form.html')
+    categories = Categorys.objects.all()
+    expense = Expense.objects.get(user=request.user, id=expense_id)
+    return render(request, 'expense_form.html', {'categories': categories,'expense':expense})
 
 
 @login_required(login_url="/login/")
