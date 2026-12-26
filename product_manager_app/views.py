@@ -185,9 +185,27 @@ def expense_update(request, expense_id):
         category_id = request.POST.get('category')
         amount = request.POST.get('amount')
         description = request.POST.get('description')
-        Expense.objects.create(user=request.user, category_id=category_id,amount=amount,description=description)
-        messages.success(request, "The create expense successfull !")
-        return redirect('expense_list')
+
+        category=Categorys.objects.filter(id=category_id).first() if category_id else None
+        expense_id_exist=Expense.objects.filter(id=expense_id).first() if id else None
+
+        if not category:
+            messages.error(request, "Category is  required !")
+        if not expense_id_exist:
+            messages.error(request, "Expense id is  required !")
+        elif not amount:
+            messages.error(request, "Amount is  required !")
+        elif not description:
+            messages.error(request, "Description is  required !")
+        else:
+            expense_data = Expense.objects.get(id=expense_id)
+            expense_data.category = category
+            expense_data.amount = amount
+            expense_data.description = description
+            expense_data.save()
+           
+            messages.success(request, "The Updated expense successfull !")
+            return redirect('expense_list')
 
     categories = Categorys.objects.all()
     expense = Expense.objects.get(user=request.user, id=expense_id)
