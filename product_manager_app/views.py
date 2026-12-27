@@ -44,8 +44,6 @@ def user_register(request):
             messages.success(request, "Account create successfull !")
             return redirect('login')
 
-
-
     return render(request, 'register.html')
 
 
