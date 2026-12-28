@@ -140,7 +140,7 @@ MAILERS = {
             "password": "~sR4[bhaC[Qs",
             "use_tls": True,
             "use_ssl": False,
-            "timeout": 300,
+            "timeout": 30,
         },
     }
 }
